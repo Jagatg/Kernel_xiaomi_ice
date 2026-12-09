@@ -9,6 +9,11 @@
 
 #include <lcm_drv.h>
 
+extern struct LCM_DRIVER dsi_panel_c3s_43_02_0a_fhdp_video;
+extern struct LCM_DRIVER dsi_panel_c3s_45_03_0b_fhdp_video;
+extern struct LCM_DRIVER dsi_panel_c3s_36_0f_0c_fhdp_video;
+extern struct LCM_DRIVER icnl9911c_dsi_vdo_hdp_helitai_drv;
+
 extern struct LCM_DRIVER dsi_panel_c3t_36_0f_0c_dsc_vdo_lcm_drv;
 /*C3T code for HQ-218836 by jiangyue at 2022/07/29 start*/
 extern struct LCM_DRIVER dsi_panel_c3t_43_02_0a_dsc_vdo_lcm_drv;

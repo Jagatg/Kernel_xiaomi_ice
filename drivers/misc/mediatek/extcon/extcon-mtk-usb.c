@@ -139,9 +139,7 @@ static int mtk_usb_extcon_psy_notifier(struct notifier_block *nb,
 	struct mtk_extcon_info *extcon = container_of(nb,
 					struct mtk_extcon_info, psy_nb);
 	union power_supply_propval pval;
-	//union power_supply_propval ival;
-	//union power_supply_propval tval;
-	enum charger_type chg_type; 
+	union power_supply_propval usb_type;
 	int ret;
 	/* C3T code for HQ-249792 by tongjiacheng at 2022/09/29 start*/
 	int id;
@@ -164,35 +162,21 @@ static int mtk_usb_extcon_psy_notifier(struct notifier_block *nb,
 		return NOTIFY_DONE;
 	}
 
-	chg_type = mt_get_charger_type();
-	/*ret = power_supply_get_property(psy,
-				POWER_SUPPLY_PROP_AUTHENTIC, &ival);
-	if (ret < 0) {
-		dev_info(extcon->dev, "failed to get authentic prop\n");
-		ival.intval = 0;
-	}*/
-
-	/*ret = power_supply_get_property(psy,
-				POWER_SUPPLY_PROP_USB_TYPE, &tval);
+	ret = power_supply_get_property(psy,
+				POWER_SUPPLY_PROP_USB_TYPE, &usb_type);
 	if (ret < 0) {
 		dev_info(extcon->dev, "failed to get usb type\n");
 		return NOTIFY_DONE;
 	}
 
-	dev_info(extcon->dev, "online=%d, ignore_usb=%d, type=%d\n",
-				pval.intval, ival.intval, tval.intval);
-
-	if (ival.intval)
-		return NOTIFY_DONE;
-*/
 #ifdef CONFIG_TCPC_CLASS
 	if (extcon->c_role == DUAL_PROP_DR_NONE && pval.intval &&
-			(tval.intval == POWER_SUPPLY_TYPE_USB ||
-			tval.intval == POWER_SUPPLY_TYPE_USB_CDP))
+			(usb_type.intval == POWER_SUPPLY_USB_TYPE_SDP ||
+			usb_type.intval == POWER_SUPPLY_USB_TYPE_CDP))
 		mtk_usb_extcon_set_role(extcon, DUAL_PROP_DR_DEVICE);
 #else
-	if (pval.intval && (chg_type == STANDARD_HOST ||
-			chg_type == CHARGING_HOST))
+	if (pval.intval && (usb_type.intval == POWER_SUPPLY_USB_TYPE_SDP ||
+			usb_type.intval == POWER_SUPPLY_USB_TYPE_CDP))
 		mtk_usb_extcon_set_role(extcon, DUAL_PROP_DR_DEVICE);
 	else
 		mtk_usb_extcon_set_role(extcon, DUAL_PROP_DR_NONE);
@@ -205,9 +189,7 @@ static int mtk_usb_extcon_psy_init(struct mtk_extcon_info *extcon)
 	int ret = 0;
 	struct device *dev = extcon->dev;
 	union power_supply_propval pval;
-	//union power_supply_propval ival;
-	//union power_supply_propval tval;
-	enum charger_type chg_type; 
+	union power_supply_propval usb_type;
 
 	//extcon->usb_psy = devm_power_supply_get_by_phandle(dev, "charger");
 	extcon->usb_psy = power_supply_get_by_name("charger");
@@ -232,29 +214,15 @@ static int mtk_usb_extcon_psy_init(struct mtk_extcon_info *extcon)
 	}
 	dev_err(extcon->dev, "onlie = %d\n", pval.intval);
 	
-/*	ret = power_supply_get_property(extcon->usb_psy,
-				POWER_SUPPLY_PROP_AUTHENTIC, &ival);
-	if (ret < 0) {
-		dev_info(extcon->dev, "failed to get authentic prop\n");
-		ival.intval = 0;
-	}
-*/
-/*	ret = power_supply_get_property(extcon->usb_psy,
-				POWER_SUPPLY_PROP_USB_TYPE, &tval);
+	ret = power_supply_get_property(extcon->usb_psy,
+				POWER_SUPPLY_PROP_USB_TYPE, &usb_type);
 	if (ret < 0) {
 		dev_info(extcon->dev, "failed to get usb type\n");
 		return 0;
 	}
 
-	dev_info(extcon->dev, "online=%d, ignore_usb=%d, type=%d\n",
-				pval.intval, ival.intval, tval.intval);
-
-	if (ival.intval)
-		return 0;
-*/
-	chg_type = mt_get_charger_type();
-	if (pval.intval && (chg_type == STANDARD_HOST ||
-			chg_type == CHARGING_HOST))
+	if (pval.intval && (usb_type.intval == POWER_SUPPLY_USB_TYPE_SDP ||
+			usb_type.intval == POWER_SUPPLY_USB_TYPE_CDP))
 		mtk_usb_extcon_set_role(extcon, DUAL_PROP_DR_DEVICE);
 
 	return 0;

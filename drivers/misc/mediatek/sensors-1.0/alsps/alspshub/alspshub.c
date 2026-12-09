@@ -748,7 +748,7 @@ EXPORT_SYMBOL_GPL(ps_send_touch_event);
 
 extern int tp_proximity(void);
 extern int32_t nvt_set_proximity_switch(uint8_t proximity_switch);
-extern int fts_set_proximity_switch(int proximity_switch);
+extern int fts_set_proximity_switch(int proximity_switch) __weak;
 extern int cts_set_prox_en(unsigned int enable);
 
 static int ps_enable_nodata(int en)
@@ -765,7 +765,8 @@ static int ps_enable_nodata(int en)
 			nvt_set_proximity_switch(1);
 		}
 		else if(tp_verison == 2){
-			fts_set_proximity_switch(1);
+			if (fts_set_proximity_switch)
+				fts_set_proximity_switch(1);
 		}
 		else if(tp_verison == 3){
 			cts_set_prox_en(1);
@@ -778,7 +779,8 @@ static int ps_enable_nodata(int en)
 			nvt_set_proximity_switch(0);
 		}
 		else if(tp_verison == 2){
-			fts_set_proximity_switch(0);
+			if (fts_set_proximity_switch)
+				fts_set_proximity_switch(0);
 		}
 		else if(tp_verison == 3){
 			cts_set_prox_en(0);
