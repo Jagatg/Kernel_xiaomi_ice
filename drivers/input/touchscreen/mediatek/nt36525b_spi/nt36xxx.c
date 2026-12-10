@@ -2670,29 +2670,6 @@ static int32_t nvt_ts_suspend(struct device *dev)
 	return 0;
 }
 
-int32_t nvt_ts_0x11_cmd(void)
-{
-	uint8_t buf[4] = {0};
-
-	if (!bTouchIsAwake)
-		return 0;
-
-#if NVT_TOUCH_ESD_PROTECT
-	cancel_delayed_work_sync(&nvt_esd_check_work);
-	nvt_esd_check_enable(false);
-#endif
-
-	mutex_lock(&ts->lock);
-	buf[0] = EVENT_MAP_HOST_CMD;
-	buf[1] = 0x11;
-	CTP_SPI_WRITE(ts->client, buf, 2);
-	mutex_unlock(&ts->lock);
-
-	msleep(50);
-	return 0;
-}
-EXPORT_SYMBOL(nvt_ts_0x11_cmd);
-
 /*******************************************************
 Description:
 	Novatek touchscreen driver resume function.
@@ -2702,10 +2679,6 @@ return:
 *******************************************************/
 static int32_t nvt_ts_resume(struct device *dev)
 {
-	struct power_supply *charger;
-	union power_supply_propval online;
-	int ret;
-
 	if (delayed_work_pending(&ts->nvt_fwu_work)) {
 		if (cancel_delayed_work_sync(&ts->nvt_fwu_work)) {
 			schedule_work(&ts->nvt_fwu_work.work);
@@ -2749,20 +2722,12 @@ static int32_t nvt_ts_resume(struct device *dev)
 
 	bTouchIsAwake = 1;
 	/*C3T code for HQ-224102 by chenzimo at 2022/8/25 start*/
-	charger = power_supply_get_by_name("charger");
-	if (charger) {
-		ret = power_supply_get_property(charger,
-				POWER_SUPPLY_PROP_ONLINE, &online);
-		power_supply_put(charger);
-		if (!ret) {
-			if (!online.intval) {
-				nvt_set_charger_switch(0);
-				NVT_ERR("charger_switch = 0\n");
-			} else {
-				nvt_set_charger_switch(1);
-				NVT_ERR("charger_switch = 1\n");
-			}
-		}
+	if (mt_get_charger_type() == CHARGER_UNKNOWN) {
+		nvt_set_charger_switch(0);
+		NVT_ERR("charger_switch = 0\n");
+	} else {
+		nvt_set_charger_switch(1);
+		NVT_ERR("charger_switch = 1\n");
 	}
 	/*C3T code for HQ-224102 by chenzimo at 2022/8/25 end*/
 

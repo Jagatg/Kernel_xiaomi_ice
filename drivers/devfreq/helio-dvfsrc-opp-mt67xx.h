@@ -8,8 +8,6 @@
 
 #include <linux/soc/mediatek/mtk-pm-qos.h>
 
-#if !defined(CONFIG_MACH_MT6761) && !defined(CONFIG_MACH_MT6765) && \
-	!defined(CONFIG_MACH_MT6779)
 enum ddr_opp {
 	DDR_OPP_0 = 0,
 	DDR_OPP_1,
@@ -51,7 +49,6 @@ enum vcore_opp {
 	VCORE_OPP_NUM,
 	VCORE_OPP_UNREQ = MTK_PM_QOS_VCORE_OPP_DEFAULT_VALUE,
 };
-#endif
 
 enum vcore_dvfs_opp {
 	VCORE_DVFS_OPP_0 = 0,

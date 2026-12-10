@@ -259,10 +259,7 @@ static void fpsensor_hw_reset(int delay)
     fpsensor_gpio_wirte(FPSENSOR_RST_PIN,  1);
     if (delay) {
         /* delay is configurable */
-        if (delay >= 1000)
-            usleep_range(delay, delay + 100);
-        else
-            udelay(delay);
+        udelay(delay);
     }
 
     FUNC_EXIT();

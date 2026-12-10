@@ -97,15 +97,3 @@ int set_memory_x(unsigned long addr, int numpages)
 					__pgprot(0),
 					__pgprot(L_PTE_XN));
 }
-
-int set_memory_valid(unsigned long addr, int numpages, int enable)
-{
-	if (enable)
-		return change_memory_common(addr, numpages,
-					    __pgprot(L_PTE_VALID),
-					    __pgprot(0));
-	else
-		return change_memory_common(addr, numpages,
-					    __pgprot(0),
-					    __pgprot(L_PTE_VALID));
-}
