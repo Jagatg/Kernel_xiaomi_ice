@@ -5,3 +5,4 @@ obj-$(CONFIG_FPC_FINGERPRINT) += fpc/
 #C3T code for HQ-229719 by zhoumengxuan at 22.8.26 start
 obj-y += chipone/
 #C3T code for HQ-229719 by zhoumengxuan at 22.8.26 end
+obj-$(CONFIG_GOODIX_FINGERPRINT) += goodix/

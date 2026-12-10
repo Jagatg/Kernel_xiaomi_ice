@@ -121,14 +121,19 @@ static enum IMGSENSOR_RETURN imgsensor_hw_power_sequence(
 		if (pwr_status == IMGSENSOR_HW_POWER_STATUS_ON &&
 		   ppwr_info->pin != IMGSENSOR_HW_PIN_UNDEF) {
 			pdev = phw->pdev[psensor_pwr->id[ppwr_info->pin]];
-/* code at 2022/07/21 start */
-		pr_debug(
-		  "sensor_idx = %d, pin=%d, pin_state_on=%d, hw_id =%d\n",
-		  sensor_idx,
-		  ppwr_info->pin,
-		  ppwr_info->pin_state_on,
-		 psensor_pwr->id[ppwr_info->pin]);
-/* code at 2022/07/21 end */
+		/*pr_debug(
+		 *  "sensor_idx = %d, pin=%d, pin_state_on=%d, hw_id =%d\n",
+		 *  sensor_idx,
+		 *  ppwr_info->pin,
+		 *  ppwr_info->pin_state_on,
+		 * psensor_pwr->id[ppwr_info->pin]);
+		 */
+pr_err("zrlzaki sensor_idx = %d, pin=%d, pin_state_on=%d, hw_id =%d, sensor_name=%s,delay=%d\n",
+		   sensor_idx,
+		   ppwr_info->pin,
+		   ppwr_info->pin_state_on,
+		  psensor_pwr->id[ppwr_info->pin],
+                  ppwr_seq->name,ppwr_info->pin_on_delay);
 
 			if (pdev->set != NULL)
 				pdev->set(

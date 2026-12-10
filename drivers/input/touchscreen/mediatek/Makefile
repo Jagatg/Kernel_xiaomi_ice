@@ -24,6 +24,7 @@ obj-$(CONFIG_TOUCHSCREEN_MTK_GT9157)    +=  GT9157/
 obj-$(CONFIG_TOUCHSCREEN_HIMAX_CHIPSET) += hxchipset_hx83102p/
 obj-$(CONFIG_TOUCHSCREEN_GOODIX_BRL) += goodix_berlin_driver/
 obj-$(CONFIG_TOUCHSCREEN_NT36xxx_HOSTDL_SPI) += nt36525b_spi/
+obj-$(CONFIG_TOUCHSCREEN_FTS_SPI) += focaltech_touch_spi/
 obj-$(CONFIG_TOUCHSCREEN_FTS) += ft8057/
 # C3T code for chipone_icnl9916 tp bring up by jishen at 2022/09/26 start 
 obj-$(CONFIG_TOUCHSCREEN_CHIPONE) += chipone_ICNL_9916/

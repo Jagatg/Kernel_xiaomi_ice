@@ -9,3 +9,8 @@ config TOUCHSCREEN_NT36xxx_HOSTDL_SPI
 	  to your system by SPI bus.
 
 	  If unsure, say N.
+
+config TOUCHSCREEN_NT36xxx_HOSTDL_SPI_C3S
+	bool "Novatek NT36xxx C3S host download SPI driver"
+	select TOUCHSCREEN_NT36xxx_HOSTDL_SPI
+	default y
